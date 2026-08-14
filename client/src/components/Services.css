@@ -1,0 +1,203 @@
+/* =====================================================
+   SERVICES SECTION STYLES
+   ===================================================== */
+
+.services {
+  background: var(--color-bg);
+}
+
+.services__header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 64px;
+}
+
+.services__header .section-label {
+  justify-content: center;
+}
+
+.services__header .section-subtitle {
+  margin: 16px auto 0;
+}
+
+/* Grid */
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+/* Card */
+.service-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 36px 28px 28px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: fadeInUp 0.6s ease both;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transition: var(--transition);
+  transform-origin: left;
+}
+
+.service-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-8px);
+  border-color: rgba(242, 101, 34, 0.25);
+}
+
+.service-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Icon */
+.service-card__icon-wrap {
+  width: 64px;
+  height: 64px;
+  background: rgba(242, 101, 34, 0.1);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.service-card:hover .service-card__icon-wrap {
+  background: var(--color-primary);
+  color: var(--color-white);
+  transform: scale(1.08);
+}
+
+/* Content */
+.service-card__content {
+  flex: 1;
+}
+
+.service-card__tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.service-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+
+.service-card__subtitle {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin-bottom: 12px;
+  font-family: var(--font-subheading);
+}
+
+.service-card__desc {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+/* Arrow */
+.service-card__arrow {
+  font-size: 1.25rem;
+  color: var(--color-border);
+  text-align: right;
+  transition: var(--transition);
+}
+
+.service-card:hover .service-card__arrow {
+  color: var(--color-primary);
+  transform: translateX(4px);
+}
+
+/* Banner */
+.services__banner {
+  background: var(--color-secondary);
+  border-radius: var(--radius-xl);
+  padding: 40px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.services__banner::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(242, 101, 34, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.services__banner-text {
+  color: var(--color-white);
+}
+
+.services__banner-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.services__banner-text p {
+  font-family: var(--font-subheading);
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--color-white);
+  opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services__banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 32px 24px;
+  }
+}
