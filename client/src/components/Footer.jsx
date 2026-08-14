@@ -121,7 +121,7 @@ export default function Footer() {
             </p>
             <p className="footer__credits">
               Website designed & developed by{' '}
-              <a href="#" className="footer__credits-link">
+              <a href="https://atkind.com" target="_blank" rel="noopener noreferrer" className="footer__credits-link">
                 Atkind
               </a>
             </p>
